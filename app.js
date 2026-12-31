@@ -82,12 +82,12 @@ const missions = {
 
 /* Personal reading and accessibility preferences */
 const ACCESSIBILITY_KEY='splaiDanceHall_accessibility_v1';
-const DEFAULT_ACCESSIBILITY={font:'Verdana',size:20,spacing:'normal',contrast:'dark'};
+const DEFAULT_ACCESSIBILITY={font:'Verdana',size:20,wordSpacing:0,spacing:'normal',contrast:'dark',guide:false};
 function loadAccessibilitySettings(){try{return {...DEFAULT_ACCESSIBILITY,...JSON.parse(localStorage.getItem(ACCESSIBILITY_KEY)||'{}')};}catch{return {...DEFAULT_ACCESSIBILITY};}}
 let accessibilitySettings=loadAccessibilitySettings();
 function applyAccessibilitySettings(){
  const root=document.documentElement;
- root.style.setProperty('--reading-size',accessibilitySettings.size+'px');
+ root.style.setProperty('--reading-size',accessibilitySettings.size+'px');\n root.style.setProperty('--word-spacing',accessibilitySettings.wordSpacing+'em');
  document.body.classList.remove('font-verdana','font-arial','font-atkinson','a11y-wide','a11y-light','a11y-high');
  document.body.classList.add('font-'+accessibilitySettings.font.toLowerCase());
  if(accessibilitySettings.spacing==='wide')document.body.classList.add('a11y-wide');
@@ -98,7 +98,7 @@ function applyAccessibilitySettings(){
  document.querySelectorAll('[data-contrast-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.contrastChoice===accessibilitySettings.contrast));
  const range=document.getElementById('textSizeRange'),value=document.getElementById('textSizeValue');
  if(range)range.value=accessibilitySettings.size;
- if(value)value.textContent=accessibilitySettings.size+' px';
+ if(value)value.textContent=accessibilitySettings.size+' px';\n const wordRange=document.getElementById('wordSpacingRange'),wordValue=document.getElementById('wordSpacingValue');\n if(wordRange)wordRange.value=accessibilitySettings.wordSpacing;\n if(wordValue)wordValue.textContent=accessibilitySettings.wordSpacing===0?'Normal':(accessibilitySettings.wordSpacing.toFixed(2)+' em');\n const guide=document.getElementById('readingGuide'),guideButton=document.getElementById('readingGuideToggle');\n if(guide)guide.hidden=!accessibilitySettings.guide;\n if(guideButton){guideButton.setAttribute('aria-pressed',String(!!accessibilitySettings.guide));guideButton.textContent=accessibilitySettings.guide?'HIDE READING GUIDE':'SHOW READING GUIDE';}
  try{localStorage.setItem(ACCESSIBILITY_KEY,JSON.stringify(accessibilitySettings));}catch(e){}
 }
 function speakText(text){
@@ -141,7 +141,7 @@ function inspectObject(obj){const feedback=document.getElementById('objectFeedba
 document.getElementById('accessibilitySettings').addEventListener('click',()=>{applyAccessibilitySettings();show('settingsScreen');});
 document.getElementById('settingsBack').addEventListener('click',()=>{if(state.name){renderHub();show('hubScreen');}else show('homeScreen');});
 document.querySelectorAll('[data-font-choice]').forEach(b=>b.addEventListener('click',()=>{accessibilitySettings.font=b.dataset.fontChoice;applyAccessibilitySettings();}));
-document.getElementById('textSizeRange').addEventListener('input',e=>{accessibilitySettings.size=Number(e.target.value);applyAccessibilitySettings();});
+document.getElementById('textSizeRange').addEventListener('input',e=>{accessibilitySettings.size=Number(e.target.value);applyAccessibilitySettings();});\ndocument.getElementById('wordSpacingRange').addEventListener('input',e=>{accessibilitySettings.wordSpacing=Number(e.target.value);applyAccessibilitySettings();});\ndocument.getElementById('readingGuideToggle').addEventListener('click',()=>{accessibilitySettings.guide=!accessibilitySettings.guide;applyAccessibilitySettings();});\ndocument.getElementById('stopReadAloud').addEventListener('click',()=>{if('speechSynthesis' in window)window.speechSynthesis.cancel();});\nconst moveReadingGuide=e=>{if(!accessibilitySettings.guide)return;const y=e.touches?e.touches[0].clientY:e.clientY;const guide=document.getElementById('readingGuide');if(guide)guide.style.top=Math.max(0,Math.min(window.innerHeight-48,y-24))+'px';};\ndocument.addEventListener('pointermove',moveReadingGuide,{passive:true});\ndocument.addEventListener('touchmove',moveReadingGuide,{passive:true});\ndocument.addEventListener('keydown',e=>{if(!accessibilitySettings.guide||!['ArrowUp','ArrowDown'].includes(e.key))return;if(e.target.matches('input,textarea,select'))return;const g=document.getElementById('readingGuide');if(!g)return;e.preventDefault();const current=parseFloat(g.style.top)||window.innerHeight*.4;g.style.top=Math.max(0,Math.min(window.innerHeight-48,current+(e.key==='ArrowDown'?24:-24)))+'px';});
 document.querySelectorAll('[data-spacing-choice]').forEach(b=>b.addEventListener('click',()=>{accessibilitySettings.spacing=b.dataset.spacingChoice;applyAccessibilitySettings();}));
 document.querySelectorAll('[data-contrast-choice]').forEach(b=>b.addEventListener('click',()=>{accessibilitySettings.contrast=b.dataset.contrastChoice;applyAccessibilitySettings();}));
 document.getElementById('resetReadingSettings').addEventListener('click',()=>{accessibilitySettings={...DEFAULT_ACCESSIBILITY};applyAccessibilitySettings();toast('Reading settings reset.');});
