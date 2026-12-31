@@ -68,6 +68,13 @@
         <button class="back-btn" id="backToHub">← BACK TO ACADEMY</button>
         <div class="location-hero" id="locationHero"><div><p class="eyebrow">SPLAI DANCE HALL</p><h2 id="locationTitle">RECEPTION</h2><p id="locationDescription">Every great journey starts with a hello.</p></div><div class="location-symbol" id="locationSymbol">✦</div></div>
         <div class="dialogue-card"><div class="character-avatar" id="characterAvatar">M</div><div><span class="mini-label" id="characterRole">THE RECEPTIONIST</span><p id="dialogueText">Welcome to Splai Dance Hall!</p></div></div>
+        <section class="mission-dialogue" id="missionDialogue" hidden aria-label="Interactive character dialogue">
+          <div class="mission-dialogue-top"><span class="mini-label" id="dialogueMissionLabel">MISSION BRIEFING</span><span class="dialogue-step" id="dialogueStep">CONVERSATION 1 / 3</span></div>
+          <h3 id="dialoguePrompt">Talk to the character to begin.</h3>
+          <div class="dialogue-choices" id="dialogueChoices"></div>
+          <p class="dialogue-feedback" id="dialogueFeedback" aria-live="polite"></p>
+          <button class="primary-btn" id="dialogueContinue" hidden>CONTINUE →</button>
+        </section>
         <section class="crew-showcase" aria-label="Meet the dancers"><div class="crew-showcase-heading"><span class="mini-label">MEET THE DANCERS</span><p>Get to know the stars of the crew.</p></div><div class="crew-character-grid"><article class="crew-character"><div class="crew-character-art"><img src="assets/mia-star.png" alt="Mia, the star dancer" loading="lazy"></div><div><b>MIA</b><span>THE STAR DANCER</span></div></article><article class="crew-character"><div class="crew-character-art"><img src="assets/leo-challenger.png" alt="Leo, the challenger" loading="lazy"></div><div><b>LEO</b><span>THE CHALLENGER</span></div></article></div></section>
         <div class="mission-panel"><div><span class="mini-label">YOUR NEXT MISSION</span><h3 id="missionTitle">Get your membership pass</h3><p id="missionText">Answer the English challenge to receive your first pass.</p></div><button class="primary-btn" id="beginChallenge">START CHALLENGE →</button></div>
         <div class="object-row"><span class="mini-label">THINGS TO DISCOVER</span><div class="object-list"><button class="object" data-object="poster">▧ <span>Poster</span></button><button class="object" data-object="speaker">♫ <span>Speaker</span></button><button class="object" data-object="locker">▣ <span>Locker</span></button></div><p class="object-feedback" id="objectFeedback">Click an object to discover a clue.</p></div>
