@@ -197,3 +197,43 @@ footer{font-family:Verdana,Arial,sans-serif;font-size:13px;letter-spacing:.04em;
   .map-legend{font-size:13px}
   .crew-character span{font-size:13px}
 }
+\n
+/* Phase 1: personal reading settings, contrast modes and read-aloud controls */
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap');
+body{font-size:var(--reading-size,20px)}
+body.font-verdana{font-family:Verdana,Arial,sans-serif}
+body.font-arial{font-family:Arial,Helvetica,sans-serif}
+body.font-atkinson{font-family:'Atkinson Hyperlegible',Verdana,sans-serif}
+body :is(p,li,label,input,button,small,.save-status,.tiny-note,.hero-sub,.map-hint,.location small,.location i,.back-btn,.dialogue-card p,.mission-panel p,.object-feedback,.question-number,.question-hint,.answer-option,.feedback,.adaptive-note,.result-details,.map-legend,.map-character,.dialogue-step,.dialogue-choice,.dialogue-feedback,.settings-help,.settings-option,.range-ends){
+ font-size:var(--reading-size,20px)!important;line-height:1.55
+}
+body.a11y-wide :is(p,li,label,input,button,small,.hero-sub,.dialogue-card p,.dialogue-choice,.answer-option,.question-hint,.feedback,.settings-help){line-height:2!important;letter-spacing:.035em;word-spacing:.08em}
+body.a11y-light{--bg:#f7f5ef;--panel:#fff;--panel2:#eeeae1;--cream:#182238;--muted:#455168;--line:#b8c2d0;background:#f7f5ef;color:#182238}
+body.a11y-light .panel,body.a11y-light .dialogue-card,body.a11y-light .mission-dialogue,body.a11y-light .challenge-card,body.a11y-light .result-card,body.a11y-light .settings-preview{background:#fff;color:#182238}
+body.a11y-light .location,body.a11y-light .mission-panel,body.a11y-light .answer-option,body.a11y-light .dialogue-choice,body.a11y-light .object,body.a11y-light .profile-form input{background:#f0ede5;color:#182238;border-color:#68758a}
+body.a11y-light .location small,body.a11y-light .location i,body.a11y-light .mission-panel p,body.a11y-light .question-hint,body.a11y-light .dialogue-card p,body.a11y-light .object span{color:#26344b}
+body.a11y-light .location-hero{background:#e8e4db!important;color:#182238}
+body.a11y-light .location-hero p:last-child{color:#26344b;text-shadow:none}
+body.a11y-light .crew-showcase,body.a11y-light .crew-character{background:#eeece5;color:#182238}
+body.a11y-light .crew-character b,body.a11y-light .section-heading h2,body.a11y-light .welcome-row h2{color:#182238}
+body.a11y-high{--bg:#000;--panel:#000;--panel2:#000;--cream:#fff;--muted:#fff;--line:#fff;--orange:#ffeb00;--orange2:#fff36a;--lime:#00ffff;background:#000;color:#fff}
+body.a11y-high .panel,body.a11y-high .dialogue-card,body.a11y-high .mission-dialogue,body.a11y-high .challenge-card,body.a11y-high .result-card,body.a11y-high .location,body.a11y-high .mission-panel,body.a11y-high .answer-option,body.a11y-high .dialogue-choice,body.a11y-high .settings-preview{background:#000;color:#fff;border:2px solid #fff}
+body.a11y-high :is(p,small,label,span,.question-hint,.dialogue-feedback,.feedback){color:#fff}
+.settings-layout{max-width:950px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+.settings-panel,.settings-preview{padding:24px}
+.settings-panel h3,.settings-preview h3{font-family:Verdana,Arial,sans-serif;font-size:21px;margin:22px 0 8px;line-height:1.4}
+.settings-panel h3:first-of-type{margin-top:0}
+.settings-help{color:var(--muted);margin:0 0 16px}
+.settings-options{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0 22px}
+.settings-option{background:#202b40;border:2px solid #53617a;color:var(--cream);padding:11px 15px;border-radius:6px;cursor:pointer}
+.settings-option.selected{border-color:var(--orange);background:#ff713922;box-shadow:0 0 0 1px var(--orange)}
+.settings-panel output{float:right;color:var(--lime);font-weight:700}
+.settings-range{width:100%;accent-color:var(--orange);min-height:36px}
+.range-ends{display:flex;justify-content:space-between;color:var(--muted)}
+.settings-actions{margin-top:24px}
+.settings-preview{position:sticky;top:20px;min-height:250px}
+.settings-preview p{line-height:1.7}
+.read-aloud-btn{display:inline-flex;align-items:center;gap:8px;margin:8px 0 12px;padding:10px 14px;background:#202b40;border:1px solid var(--orange);color:var(--cream);border-radius:5px;cursor:pointer}
+body.a11y-light .settings-option,body.a11y-light .read-aloud-btn{background:#f0ede5;color:#182238}
+body.a11y-high .settings-option,body.a11y-high .read-aloud-btn{background:#000;color:#fff;border:2px solid #ffeb00}
+@media(max-width:760px){.settings-layout{grid-template-columns:1fr}.settings-preview{position:static}.settings-panel,.settings-preview{padding:17px}.settings-options{gap:7px}.settings-option{padding:10px}}
