@@ -236,3 +236,12 @@ body.a11y-high :is(p,small,label,span,.question-hint,.dialogue-feedback,.feedbac
 body.a11y-light .settings-option,body.a11y-light .read-aloud-btn{background:#f0ede5;color:#182238}
 body.a11y-high .settings-option,body.a11y-high .read-aloud-btn{background:#000;color:#fff;border:2px solid #ffeb00}
 @media(max-width:760px){.settings-layout{grid-template-columns:1fr}.settings-preview{position:static}.settings-panel,.settings-preview{padding:17px}.settings-options{gap:7px}.settings-option{padding:10px}}
+
+/* Phase 1.2: additional reading supports */
+body :is(p,li,label,button,small,.answer-option,.dialogue-choice,.question-hint,.feedback,.settings-help){word-spacing:var(--word-spacing,0)}
+.reading-guide{position:fixed;left:0;right:0;top:40%;height:48px;z-index:1000;pointer-events:none;background:rgba(255,235,0,.13);border-top:2px solid rgba(255,235,0,.9);border-bottom:2px solid rgba(255,235,0,.9);box-shadow:0 0 0 100vmax rgba(5,9,18,.24)}
+.reading-guide[hidden]{display:none}
+.settings-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.settings-actions .primary-btn{margin:0}
+body.a11y-light .reading-guide{background:rgba(255,190,0,.14);border-color:#9a6500;box-shadow:0 0 0 100vmax rgba(20,30,45,.18)}
+body.a11y-high .reading-guide{background:rgba(255,235,0,.18);border-color:#ffeb00;box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}
