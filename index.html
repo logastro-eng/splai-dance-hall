@@ -108,18 +108,18 @@
             <h3>2. Text size <output id="textSizeValue" for="textSizeRange">20 px</output></h3>
             <input id="textSizeRange" class="settings-range" type="range" min="16" max="28" step="1" value="20" aria-label="Text size">
             <div class="range-ends"><span>Smaller</span><span>Larger</span></div>
-            <h3>3. Line spacing</h3>
+            <h3>3. Word spacing <output id="wordSpacingValue" for="wordSpacingRange">Normal</output></h3><input id="wordSpacingRange" class="settings-range" type="range" min="0" max="0.16" step="0.02" value="0" aria-label="Word spacing"><div class="range-ends"><span>Normal</span><span>More space</span></div><h3>4. Line spacing</h3>
             <div class="settings-options" role="group" aria-label="Line spacing">
               <button type="button" class="settings-option selected" data-spacing-choice="normal">Normal</button>
               <button type="button" class="settings-option" data-spacing-choice="wide">Wide</button>
             </div>
-            <h3>4. Display contrast</h3>
+            <h3>5. Display contrast</h3>
             <div class="settings-options" role="group" aria-label="Display contrast">
               <button type="button" class="settings-option selected" data-contrast-choice="dark">Dark</button>
               <button type="button" class="settings-option" data-contrast-choice="light">Light</button>
               <button type="button" class="settings-option" data-contrast-choice="high">High contrast</button>
             </div>
-            <div class="settings-actions"><button type="button" class="primary-btn" id="resetReadingSettings">RESET SETTINGS</button></div>
+            <div class="settings-actions"><button type="button" class="settings-option" id="readingGuideToggle" aria-pressed="false">SHOW READING GUIDE</button><button type="button" class="settings-option" id="stopReadAloud">■ STOP READING</button><button type="button" class="primary-btn" id="resetReadingSettings">RESET SETTINGS</button></div>
           </section>
           <section class="panel settings-preview" aria-live="polite">
             <span class="mini-label">LIVE PREVIEW</span>
@@ -133,7 +133,7 @@
     </main>
     <footer><span>© SPLAI DANCE HALL</span><span>LEARN ENGLISH · FEEL THE BEAT</span><button id="resetGame" class="reset-link">Reset local game</button></footer>
   </div>
-  <div class="toast" id="toast" role="status"></div>
+  <div class="reading-guide" id="readingGuide" aria-hidden="true" hidden></div><div class="toast" id="toast" role="status"></div>
   <script src="app.js"></script>
 </body>
 </html>
