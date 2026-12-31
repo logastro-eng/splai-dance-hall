@@ -1,6 +1,6 @@
 const STORAGE_KEY = 'splaiDanceHall_v1';
 const levelNames = ['Newcomer','Rookie','Challenger','Performer','Final Audition','Official Dancer'];
-const levelXP = [0,80,190,330,500,750];
+const levelXP = [0,80,190,330,500,735];
 const questionBank = [
  {id:'p1',level:1,category:'VOCABULARY',skill:'vocabulary',difficulty:1,q:'What do you wear on your feet when you dance?',hint:'Think about your dance outfit.',a:['Trainers','Gloves','A scarf','A helmet'],correct:0,why:'Trainers are comfortable shoes for dancing.'},
  {id:'p2',level:1,category:'PRESENT SIMPLE',skill:'grammar',difficulty:1,q:'Mia _____ hip-hop every Tuesday.',hint:'Mia = she. Choose the correct verb form.',a:['practise','practises','practising','practised'],correct:1,why:'With he, she or it, we usually add -s to the present simple.'},
@@ -37,7 +37,7 @@ const locations = {
 const missions = {
  sam:{id:'sam',level:1,character:'Sam',role:'THE RECEPTIONIST',image:'sam-receptionist.png',title:'Your first day at the Dance Hall',brief:'Meet Sam, introduce yourself and get your official membership pass.',intro:'Hi! I’m Sam. Welcome to Splai Dance Hall! Before you join the crew, let’s get to know you.',questions:['p1','p2','p3','p4','p5'],dialogue:[
   {prompt:'Hi there! What’s your name?',options:['My name’s {{name}}.','I twelve years old.','I from Barcelona.'],correct:0,why:'Great introduction! “My name’s…” is a natural way to give your name.'},
-  {prompt:'And how old are you?',options:['I have eleven years.','I’m eleven / twelve years old.','I am eleven year.'],correct:1,why:'In English, use “I’m … years old”, not “I have … years”.'},
+  {prompt:'Which sentence gives your age correctly?',options:['I have eleven years old.','I’m eleven years old.','I am eleven year old.'],correct:1,why:'In English, say “I’m … years old”, not “I have … years old”.'},
   {prompt:'Where are you from?',options:['I from Barcelona.','I have from Barcelona.','I’m from Barcelona.'],correct:2,why:'Exactly! Use “I’m from…” to say where you come from.'}
  ]},
  jay:{id:'jay',level:2,character:'Jay',role:'THE DANCE COACH',image:'jay-coach.png',title:'Build your training routine',brief:'Jay wants to know about your habits, hobbies and weekly training routine.',intro:'Hey, dancer! I’m Jay. A great performer trains regularly. Let’s talk about your routine.',questions:['p6','p7','p8','p9'],dialogue:[
@@ -55,12 +55,12 @@ const missions = {
   {prompt:'What did our crew do last Saturday?',options:['We take part in a competition.','We are taking part in a competition.','We took part in a competition.'],correct:2,why:'Great! “Took” is the past simple of “take”.'},
   {prompt:'I missed practice because I had an appointment. Why did I miss it?',options:['Because I had an appointment.','Because I was dancing.','Because I forgot my trainers.'],correct:0,why:'You understood the reason. “Because” introduces an explanation.'}
  ]},
- djmax:{id:'djmax',level:5,character:'DJ Max',role:'THE MUSIC MASTER',image:'dj-max.png',title:'Find your rhythm',brief:'DJ Max needs your help choosing the music and planning the crew’s next performance.',intro:'Yo, crew! DJ Max here. Every great performance needs the right beat and a good plan. Are you ready?',questions:['p18','p19','p20','p21'],dialogue:[
+ djmax:{id:'djmax',level:5,character:'DJ Max',role:'THE MUSIC MASTER',image:'dj-max.png',title:'Find your rhythm',brief:'DJ Max needs your help choosing the music and planning the crew’s next performance.',intro:'Yo, crew! DJ Max here. Every great performance needs the right beat and a good plan. Are you ready?',questions:['p18','p20','p21','p15'],dialogue:[
   {prompt:'The crowd is cheering. What are we going to do next?',options:['We going perform.','We are going to perform.','We will to perform.'],correct:1,why:'That’s right! Use “am/is/are going to + infinitive” for a plan.'},
   {prompt:'The coach said, “We are ready.” What did the coach say?',options:['The coach said they were ready.','The coach said they be ready.','The coach says they ready.'],correct:0,why:'Good reporting! “Are” changes to “were” in this reported statement.'},
   {prompt:'The audience stands up and applauds. What is this called?',options:['A rehearsal','A warm-up','A standing ovation'],correct:2,why:'A standing ovation is enthusiastic applause from an audience on its feet.'}
  ]},
- alex:{id:'alex',level:5,character:'Alex',role:'THE ACADEMY DIRECTOR',image:'alex-director.png',title:'The Official Dancer audition',brief:'Alex is ready for your final interview. Show that you can communicate, explain your ideas and support your crew.',intro:'You’ve made it to the final stage. I’m Alex, the academy director. This is your moment to shine!',questions:['p22','p23','p24'],dialogue:[
+ alex:{id:'alex',level:5,character:'Alex',role:'THE ACADEMY DIRECTOR',image:'alex-director.png',title:'The Official Dancer audition',brief:'Alex is ready for your final interview. Show that you can communicate, explain your ideas and support your crew.',intro:'You’ve made it to the final stage. I’m Alex, the academy director. This is your moment to shine!',questions:['p15','p16','p17','p23'],dialogue:[
   {prompt:'Why do you want to join the official dance crew?',options:['Because I want to learn, improve and work as a team.','Because I am the better.','Because I no like practice.'],correct:0,why:'Excellent answer! It gives clear reasons and uses positive language.'},
   {prompt:'How will you prepare for the final audition?',options:['I practised yesterday tomorrow.','I’ll practise, listen carefully and support my teammates.','I going practise yesterday.'],correct:1,why:'Strong plan! “I’ll + infinitive” is a correct way to talk about the future.'},
   {prompt:'A teammate makes a mistake. What do you say?',options:['That’s your problem.','You must stop dancing.','Don’t worry. Let’s try again together!'],correct:2,why:'That’s the spirit of a team. Encourage your teammate and keep going.'}
