@@ -72,7 +72,7 @@
         <div class="dialogue-card"><div class="character-avatar" id="characterAvatar">M</div><div><span class="mini-label" id="characterRole">THE RECEPTIONIST</span><p id="dialogueText">Welcome to Splai Dance Hall!</p></div></div>
         <section class="mission-dialogue" id="missionDialogue" hidden aria-label="Interactive character dialogue">
           <div class="mission-dialogue-top"><span class="mini-label" id="dialogueMissionLabel">MISSION BRIEFING</span><span class="dialogue-step" id="dialogueStep">CONVERSATION 1 / 3</span></div>
-          <h3 id="dialoguePrompt">Talk to the character to begin.</h3>
+          <h3 id="dialoguePrompt">Talk to the character to begin.</h3><button type="button" class="read-aloud-btn" id="readDialogueAloud">▶ READ ALOUD</button>
           <div class="dialogue-choices" id="dialogueChoices"></div>
           <p class="dialogue-feedback" id="dialogueFeedback" aria-live="polite"></p>
           <button class="primary-btn" id="dialogueContinue" hidden>CONTINUE →</button>
@@ -91,6 +91,44 @@
 
       <section id="resultScreen" class="screen">
         <div class="result-card"><div class="result-star">★</div><p class="eyebrow">CHALLENGE COMPLETE</p><h2 id="resultTitle">NICE MOVES!</h2><p id="resultText">You have earned experience points.</p><div class="result-xp"><b id="earnedXP">+20</b><span>XP</span></div><div class="result-details" id="resultDetails"></div><button class="primary-btn full" id="continueBtn">CONTINUE YOUR JOURNEY →</button></div>
+      </section>
+
+      <section id="settingsScreen" class="screen">
+        <button class="back-btn" id="settingsBack">← BACK</button>
+        <div class="section-heading"><p class="eyebrow">MAKE THE GAME COMFORTABLE FOR YOU</p><h2>READING &amp; <em>ACCESSIBILITY</em></h2><p>Choose the display that helps you read and learn comfortably. Your choices are saved on this device.</p></div>
+        <div class="settings-layout">
+          <section class="panel settings-panel" aria-labelledby="fontSettingTitle">
+            <h3 id="fontSettingTitle">1. Choose your font</h3>
+            <p class="settings-help">Try each font and choose the one that feels clearest.</p>
+            <div class="settings-options" role="group" aria-label="Font style">
+              <button type="button" class="settings-option selected" data-font-choice="Verdana">Verdana</button>
+              <button type="button" class="settings-option" data-font-choice="Arial">Arial</button>
+              <button type="button" class="settings-option" data-font-choice="Atkinson">Atkinson Hyperlegible</button>
+            </div>
+            <h3>2. Text size <output id="textSizeValue" for="textSizeRange">20 px</output></h3>
+            <input id="textSizeRange" class="settings-range" type="range" min="16" max="28" step="1" value="20" aria-label="Text size">
+            <div class="range-ends"><span>Smaller</span><span>Larger</span></div>
+            <h3>3. Line spacing</h3>
+            <div class="settings-options" role="group" aria-label="Line spacing">
+              <button type="button" class="settings-option selected" data-spacing-choice="normal">Normal</button>
+              <button type="button" class="settings-option" data-spacing-choice="wide">Wide</button>
+            </div>
+            <h3>4. Display contrast</h3>
+            <div class="settings-options" role="group" aria-label="Display contrast">
+              <button type="button" class="settings-option selected" data-contrast-choice="dark">Dark</button>
+              <button type="button" class="settings-option" data-contrast-choice="light">Light</button>
+              <button type="button" class="settings-option" data-contrast-choice="high">High contrast</button>
+            </div>
+            <div class="settings-actions"><button type="button" class="primary-btn" id="resetReadingSettings">RESET SETTINGS</button></div>
+          </section>
+          <section class="panel settings-preview" aria-live="polite">
+            <span class="mini-label">LIVE PREVIEW</span>
+            <h3>Welcome to Splai Dance Hall!</h3>
+            <p>Your next mission is waiting. Talk to Sam and discover the academy!</p>
+            <button type="button" class="primary-btn read-aloud-btn" id="previewReadAloud">▶ READ THIS TEXT ALOUD</button>
+            <p class="settings-help">Read-aloud uses the English voice available on your device or browser.</p>
+          </section>
+        </div>
       </section>
     </main>
     <footer><span>© SPLAI DANCE HALL</span><span>LEARN ENGLISH · FEEL THE BEAT</span><button id="resetGame" class="reset-link">Reset local game</button></footer>
