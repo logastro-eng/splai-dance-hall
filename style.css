@@ -86,3 +86,9 @@
 .dialogue-feedback.try-again{color:#ffb0a1}
 .mission-dialogue #dialogueContinue{margin-top:10px}
 @media(max-width:760px){.mission-dialogue{padding:16px}.dialogue-choices{grid-template-columns:1fr}.dialogue-choice{min-height:54px}.mission-dialogue h3{font-size:25px}}
+
+/* Persistent world discovery and secret door */
+.object-list{display:flex;flex-wrap:wrap;gap:10px}
+.object{transition:background .18s,border-color .18s,transform .18s}
+.object-unlocked{border-color:var(--lime)!important;color:var(--lime)!important;background:#c8f36b18!important;box-shadow:0 0 16px #c8f36b22}
+.object-unlocked:after{content:"";display:inline-block;width:7px;height:7px;margin-left:7px;border-radius:50%;background:var(--lime);vertical-align:middle}
