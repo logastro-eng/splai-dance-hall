@@ -4,3 +4,36 @@
 
 /* Art pass 01: character portrait image */
 .character-avatar{background-color:var(--orange);background-position:center 22%;background-size:cover;background-repeat:no-repeat;color:transparent}
+
+
+/* Avatar customisation: visible styles for every profile option */
+.avatar.top-orange .avatar-body { background: #ff7139; }
+.avatar.top-navy .avatar-body { background: #243a66; }
+.avatar.top-white .avatar-body { background: #f4f0e8; }
+.avatar.shoes-white .avatar-shoes { background: #f4f0e8; }
+.avatar.shoes-orange .avatar-shoes { background: #ff7139; }
+.avatar.shoes-lime .avatar-shoes { background: #c8f36b; }
+
+.avatar.hair-fade .avatar-hair {
+  width: 53px; height: 25px; left: 52px; top: 8px;
+  border-radius: 50% 50% 15% 15%;
+}
+.avatar.hair-curls .avatar-hair {
+  width: 61px; height: 34px; left: 48px; top: 4px;
+  border-radius: 48% 48% 35% 35%;
+  background:
+    radial-gradient(circle at 12% 65%, #1a1010 0 8px, transparent 8.5px),
+    radial-gradient(circle at 31% 32%, #1a1010 0 9px, transparent 9.5px),
+    radial-gradient(circle at 52% 22%, #1a1010 0 9px, transparent 9.5px),
+    radial-gradient(circle at 73% 34%, #1a1010 0 9px, transparent 9.5px),
+    radial-gradient(circle at 90% 65%, #1a1010 0 8px, transparent 8.5px),
+    #1a1010;
+  box-shadow: -5px 5px 0 -1px #1a1010, 5px 5px 0 -1px #1a1010;
+}
+.avatar.hair-long .avatar-hair {
+  z-index: 0; width: 67px; height: 83px; left: 45px; top: 7px;
+  border-radius: 48% 48% 30% 30%;
+  background: #1a1010;
+  box-shadow: -8px 36px 0 -1px #1a1010, 8px 36px 0 -1px #1a1010;
+}
+.avatar.hair-long .avatar-face { z-index: 1; }
