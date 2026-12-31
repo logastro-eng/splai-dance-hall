@@ -79,7 +79,39 @@ const missions = {
  ]}
 };
 
-let state = loadState(); let currentLocation='reception'; let activeMission=null; let dialogueStep=0; let dialogueCorrect=0; let dialogueMistakes=0; let currentQuestion=null; let selectedAnswer=null; let questionPool=[]; let currentQuestionIndex=0; let sessionCorrect=0; let sessionWrong=0; let sessionCorrectQuestions=[]; let soundOn=false;
+
+/* Personal reading and accessibility preferences */
+const ACCESSIBILITY_KEY='splaiDanceHall_accessibility_v1';
+const DEFAULT_ACCESSIBILITY={font:'Verdana',size:20,spacing:'normal',contrast:'dark'};
+function loadAccessibilitySettings(){try{return {...DEFAULT_ACCESSIBILITY,...JSON.parse(localStorage.getItem(ACCESSIBILITY_KEY)||'{}')};}catch{return {...DEFAULT_ACCESSIBILITY};}}
+let accessibilitySettings=loadAccessibilitySettings();
+function applyAccessibilitySettings(){
+ const root=document.documentElement;
+ root.style.setProperty('--reading-size',accessibilitySettings.size+'px');
+ document.body.classList.remove('font-verdana','font-arial','font-atkinson','a11y-wide','a11y-light','a11y-high');
+ document.body.classList.add('font-'+accessibilitySettings.font.toLowerCase());
+ if(accessibilitySettings.spacing==='wide')document.body.classList.add('a11y-wide');
+ if(accessibilitySettings.contrast==='light')document.body.classList.add('a11y-light');
+ if(accessibilitySettings.contrast==='high')document.body.classList.add('a11y-high');
+ document.querySelectorAll('[data-font-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.fontChoice===accessibilitySettings.font));
+ document.querySelectorAll('[data-spacing-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.spacingChoice===accessibilitySettings.spacing));
+ document.querySelectorAll('[data-contrast-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.contrastChoice===accessibilitySettings.contrast));
+ const range=document.getElementById('textSizeRange'),value=document.getElementById('textSizeValue');
+ if(range)range.value=accessibilitySettings.size;
+ if(value)value.textContent=accessibilitySettings.size+' px';
+ try{localStorage.setItem(ACCESSIBILITY_KEY,JSON.stringify(accessibilitySettings));}catch(e){}
+}
+function speakText(text){
+ if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){toast('Read aloud is not supported by this browser.');return;}
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang='en-GB';utterance.rate=0.88;utterance.pitch=1;
+ const voices=window.speechSynthesis.getVoices();
+ const british=voices.find(v=>/^en-GB/i.test(v.lang));
+ if(british)utterance.voice=british;
+ window.speechSynthesis.speak(utterance);
+}
+\nlet state = loadState(); let currentLocation='reception'; let activeMission=null; let dialogueStep=0; let dialogueCorrect=0; let dialogueMistakes=0; let currentQuestion=null; let selectedAnswer=null; let questionPool=[]; let currentQuestionIndex=0; let sessionCorrect=0; let sessionWrong=0; let sessionCorrectQuestions=[]; let soundOn=false;
 function freshState(){return {name:'',avatar:{hair:'fade',top:'orange',shoes:'white'},xp:0,crewXP:0,completed:[],missionsCompleted:[],badges:[],skill:{grammar:0,vocabulary:0,communication:0,reading:0},attempts:0,unlocked:1,dialogueHistory:{},dialogueRewards:[],storyPath:null,storyRewardClaimed:false,inventory:[],discoveredObjects:[],sideRoomUnlocked:false};}
 function loadState(){try{return {...freshState(),...JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')};}catch{return freshState();}}
 function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state));const s=document.getElementById('saveStatus');if(s)s.textContent='● Progress saved on this device';}
@@ -105,6 +137,17 @@ function nextQuestion(){if(document.getElementById('submitAnswer').dataset.revie
 function finishChallenge(){const passedMission=!!activeMission&&sessionCorrect>=Math.ceil(questionPool.length*.6);const missionBonus=passedMission?60:0;const gained=sessionCorrect*20+sessionWrong*5+missionBonus;state.xp+=gained;state.crewXP+=gained;state.attempts++;sessionCorrectQuestions.forEach(id=>{if(!state.completed.includes(id))state.completed.push(id);});const oldLevel=state.unlocked;state.unlocked=level();let badge='';if(sessionCorrect>=3){const b='challenge-'+level()+'-'+state.attempts;if(!state.badges.includes(b)){state.badges.push(b);badge='A new challenge badge has been added to your profile!';}}if(passedMission){if(!state.missionsCompleted)state.missionsCompleted=[];if(!state.missionsCompleted.includes(activeMission.id))state.missionsCompleted.push(activeMission.id);const missionBadge='mission-'+activeMission.id;if(!state.badges.includes(missionBadge)){state.badges.push(missionBadge);badge+=' Mission badge unlocked!';}if(activeMission.id==='welcomeCrew'&&!state.inventory.includes('crew-token')){state.inventory.push('crew-token');state.sideRoomUnlocked=true;badge+=' Crew Token found! The secret door is now open.';}if(activeMission.id==='battleWarmup'&&!state.inventory.includes('battle-wristband')){state.inventory.push('battle-wristband');state.sideRoomUnlocked=true;badge+=' Battle Wristband collected! The secret door is now open.';}}if(passedMission&&activeMission.id==='crewRoom'&&!state.badges.includes('secret-crew-room')){state.badges.push('secret-crew-room');badge+=' Secret Crew Room badge unlocked!';}save();renderHub();document.getElementById('earnedXP').textContent='+'+gained;document.getElementById('resultTitle').textContent=sessionCorrect>=4?'OUTSTANDING!':sessionCorrect>=2?'NICE MOVES!':'KEEP TRAINING!';document.getElementById('resultText').textContent=passedMission?'Mission complete! You have earned your place in the crew.':'Every challenge helps you improve. Try the mission again when you are ready.';document.getElementById('resultDetails').innerHTML='Correct answers: <b>'+sessionCorrect+'</b> · Try-again moments: <b>'+sessionWrong+'</b><br>'+(passedMission?'Mission completed: <b>'+activeMission.title+'</b> · Mission bonus: <b>+60 XP</b><br>':'')+badge+(level()>oldLevel?' <b>LEVEL UP! You have reached '+levelNames[level()-1]+'!</b>':'');show('resultScreen');document.getElementById('continueBtn').onclick=()=>{renderHub();show('hubScreen');};}
 function updateWorldObjects(){const inventory=state.inventory||[];const found=state.discoveredObjects||[];const labels={poster:found.includes('poster')?'Poster ✓':'Poster',speaker:found.includes('speaker')?'Speaker ✓':'Speaker',locker:inventory.includes('crew-token')?'Locker · CREW TOKEN':inventory.includes('battle-wristband')?'Locker · BATTLE WRISTBAND':state.storyPath==='wait'?'Locker · EMPTY':'Locker',crewdoor:state.sideRoomUnlocked?'Crew Door · OPEN':'Crew Door · LOCKED'};document.querySelectorAll('.object').forEach(button=>{const key=button.dataset.object;const span=button.querySelector('span');if(span&&labels[key])span.textContent=labels[key];button.classList.toggle('object-unlocked',key==='crewdoor'&&state.sideRoomUnlocked);});}
 function inspectObject(obj){const feedback=document.getElementById('objectFeedback');const discovered=state.discoveredObjects||(state.discoveredObjects=[]);const inventory=state.inventory||(state.inventory=[]);let message='';if(obj==='poster'){message='CLUE FOUND: “Practice makes progress.” Every great dancer improves one step at a time.';if(!discovered.includes('poster')){discovered.push('poster');state.xp+=5;message+=' +5 XP for your first discovery!';}}else if(obj==='speaker'){message='CLUE FOUND: The DJ says, “Listen carefully, find the rhythm and trust your ears.”';if(!discovered.includes('speaker')){discovered.push('speaker');state.xp+=5;message+=' +5 XP for your first discovery!';}}else if(obj==='locker'){if(inventory.includes('crew-token'))message='YOUR ITEM: The Crew Token is safely stored here. It opens the secret Crew Door.';else if(inventory.includes('battle-wristband'))message='YOUR ITEM: The Battle Wristband is in your locker. It opens the secret Crew Door.';else if(state.storyPath==='wait')message='The locker is empty. The new dancer left before the crew could give them a welcome token.';else message='Your locker is waiting. Complete your special Main Studio mission to receive your crew item.';}else if(obj==='crewdoor'){if(state.sideRoomUnlocked){openLocation('crewroom');return;}message='LOCKED: Complete your special mission with Jay or Leo to earn a Crew Token or Battle Wristband. Then return here.';}feedback.textContent=message;updateWorldObjects();save();renderHub();}
+
+document.getElementById('accessibilitySettings').addEventListener('click',()=>{applyAccessibilitySettings();show('settingsScreen');});
+document.getElementById('settingsBack').addEventListener('click',()=>{if(state.name){renderHub();show('hubScreen');}else show('homeScreen');});
+document.querySelectorAll('[data-font-choice]').forEach(b=>b.addEventListener('click',()=>{accessibilitySettings.font=b.dataset.fontChoice;applyAccessibilitySettings();}));
+document.getElementById('textSizeRange').addEventListener('input',e=>{accessibilitySettings.size=Number(e.target.value);applyAccessibilitySettings();});
+document.querySelectorAll('[data-spacing-choice]').forEach(b=>b.addEventListener('click',()=>{accessibilitySettings.spacing=b.dataset.spacingChoice;applyAccessibilitySettings();}));
+document.querySelectorAll('[data-contrast-choice]').forEach(b=>b.addEventListener('click',()=>{accessibilitySettings.contrast=b.dataset.contrastChoice;applyAccessibilitySettings();}));
+document.getElementById('resetReadingSettings').addEventListener('click',()=>{accessibilitySettings={...DEFAULT_ACCESSIBILITY};applyAccessibilitySettings();toast('Reading settings reset.');});
+document.getElementById('previewReadAloud').addEventListener('click',()=>speakText('Welcome to Splai Dance Hall! Your next mission is waiting. Talk to Sam and discover the academy!'));
+document.getElementById('readDialogueAloud').addEventListener('click',()=>{const prompt=document.getElementById('dialoguePrompt').textContent;const options=[...document.querySelectorAll('#dialogueChoices .dialogue-choice')].map((b,i)=>String.fromCharCode(65+i)+'. '+b.textContent).join('. ');speakText(prompt+'. '+options);});
+document.getElementById('readQuestionAloud').addEventListener('click',()=>{const q=document.getElementById('questionText').textContent;const hint=document.getElementById('questionHint').textContent;const options=[...document.querySelectorAll('#answerOptions .answer-option')].map(b=>b.textContent).join('. ');speakText(q+'. '+hint+'. '+options);});
 document.getElementById('startBtn').addEventListener('click',()=>{if(state.name){renderHub();show('hubScreen');}else show('profileScreen');});
 document.querySelectorAll('[data-choice]').forEach(row=>row.addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b)return;state.avatar[row.dataset.choice]=b.dataset.value;renderAvatar();}));
 document.getElementById('profileForm').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('playerName').value.trim();if(!n)return;state.name=n;save();renderHub();show('hubScreen');});
@@ -117,4 +160,4 @@ document.getElementById('quitChallenge').addEventListener('click',()=>openLocati
 document.querySelectorAll('.object').forEach(b=>b.addEventListener('click',()=>inspectObject(b.dataset.object)));
 document.getElementById('soundToggle').addEventListener('click',e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'♫':'♪';toast(soundOn?'Sound effects enabled (coming soon).':'Sound effects muted.');});
 document.getElementById('resetGame').addEventListener('click',()=>{if(confirm('Reset all progress saved on this device? This cannot be undone.')){localStorage.removeItem(STORAGE_KEY);state=freshState();show('homeScreen');toast('Your local game has been reset.');}});
-if(state.name){renderHub();}renderAvatar();
+if(state.name){renderHub();}renderAvatar();applyAccessibilitySettings();
